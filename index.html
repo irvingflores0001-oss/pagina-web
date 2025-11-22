@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBTis 296</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+      }
+header {
+  background: url('assets/img/header-bg.jpg') no-repeat right 50% / cover;
+   background-size: 50% 400px;
+  background-color: #7a0c2e;
+  color: white;
+  padding: 12px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 30px;
+  height: 100px;
+}
+
+header img {
+  height: 80px;
+  object-fit: contain;
+}
+
+    .menu {
+      display: flex;
+      gap: 20px;
+    }
+    .menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* ========= CARRUSEL AJUSTADO ========= */
+    .carousel-container {
+      width: 100%;
+      height: 100%;
+      max-width: 500px;
+      max-height: 300px;
+      margin: 25px auto;
+      position: relative;
+      overflow: hidden;
+      align-items: center; 
+    }
+
+    .carousel-slide {
+      display: flex;
+      transition: transform 1s ease-in-out;
+    }
+
+    .carousel-slide a {
+      flex: 0 0 100%;
+      display: block;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 300px;             /* ← altura fija */
+      object-fit: cover;         /* ← sin deformar */
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      display: block;
+    }
+
+    /* Botones */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0,0,0,0.4);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 22px;
+      border-radius: 8px;
+      z-index: 10;
+      transition: 0.25s ease;
+    }
+
+    .carousel-btn:hover {
+      background-color: rgba(255,255,255,0.8);
+      color: #800020;
+      transform: translateY(-50%) scale(1.15);
+      box-shadow: 0 0 12px rgba(255,255,255,0.9);
+    }
+
+    .carousel-btn.left { left: 0; }
+    .carousel-btn.right { right: 0; }
+
+    /* Indicadores */
+    .carousel-dots {
+      text-align: center;
+      margin-top: 12px;
+    }
+    .carousel-dots span {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 0 6px;
+      background: #bbb;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .carousel-dots .active {
+      background: #800020;
+      transform: scale(1.2);
+    }
+
+    /* Avisos */
+    .avisos {
+      display: flex;
+      justify-content: space-around;
+      align-items: center; 
+      padding: 40px 20px;
+    }
+    .avisos img {
+      width: 80%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .avisos a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* ← ESTO CENTRA LAS IMÁGENES */
+    text-decoration: none;
+}
+    .aviso-title {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #7a0c2e;
+    text-transform: uppercase;
+
+  /* Estilo futurista */
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(90deg, #7a0c2e, #c89a9a, #7a0c2e);
+    -webkit-background-clip: text;
+    color: transparent;
+
+  /* Efecto glowing */
+    text-shadow: 0 0 8px rgba(122, 12, 46, 0.35);
+
+  /* Línea decorativa */
+    position: relative;
+}
+
+.aviso-title::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 3px;
+  margin: 8px auto 0 auto;
+  background: linear-gradient(90deg, transparent, #7a0c2e, transparent);
+  border-radius: 30px;
+}
+
+    footer {
+      background-color: #800020;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    .social {
+      margin-top: 10px;
+    }
+    .social a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+/* ========= NUEVO CARRUSEL — MINI + LIGHTBOX ========= */
+
+.mini-carousel {
+    width: 100%;
+    max-width: 500px;
+    margin: 40px auto 0 auto;
+    display: flex;
+    overflow-x: auto;
+    gap: 14px;
+    padding: 10px;
+    scroll-snap-type: x mandatory;
+}
+
+.mini-carousel img {
+    scroll-snap-align: center;
+    width: 100%;
+    max-width: 500px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    transition: 0.3s ease;
+}
+
+.mini-carousel img:hover {
+    transform: scale(1.02);
+}
+
+/* Lightbox */
+.lightbox-bg {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+}
+
+.lightbox-bg img {
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 12px;
+  box-shadow: 0 0 25px black;
+}
+
+.lightbox-controls {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 60px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+  padding: 10px 15px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 10px;
+  transition: 0.25s;
+}
+
+.lightbox-controls:hover {
+  background: rgba(255,255,255,0.7);
+  color: #800020;
+  transform: translateY(-50%) scale(1.15);
+}
+
+/* Flecha izquierda */
+#prev {
+  left: 40px;
+}
+
+/* Flecha derecha */
+#next {
+  right: 40px;
+}
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>CBTis 296</h1>
+    <div class="menu">
+      <a href="#">Inicio</a>
+      <a href="#carrera1">Oferta Educativa</a>
+      <a href="#">Servicios Escolares</a>
+      <a href="#social">Contacto</a>
+    </div>
+  </header>
+
+  <!-- CARRUSEL -->
+  <div class="carousel-container">
+    <div class="carousel-slide" id="carouselSlide">
+
+      <!-- DUPLICADA (FINAL → INICIO) -->
+      <a><img src="assets/img/urbanismo.jpg" /></a>
+
+      <!-- TUS 3 IMÁGENES ORIGINALES -->
+      <a href="#carrera1"><img src="assets/img/enfermeria.jpg" alt="Carrera 1" /></a>
+      <a href="#carrera2"><img src="assets/img/ciberseguridad.jpg" alt="Carrera 2" /></a>
+      <a href="#carrera3"><img src="assets/img/urbanismo.jpg" alt="Carrera 3" /></a>
+
+      <!-- DUPLICADA (INICIO → FINAL) -->
+      <a><img src="assets/img/enfermeria.jpg" /></a>
+
+    </div>
+
+    <button class="carousel-btn left" id="btnLeft">❮</button>
+    <button class="carousel-btn right" id="btnRight">❯</button>
+
+    <!-- INDICADORES -->
+    <div class="carousel-dots" id="carouselDots">
+      <span data-index="1" class="active"></span>
+      <span data-index="2"></span>
+      <span data-index="3"></span>
+    </div>
+  </div>
+
+  <!-- AVISOS -->
+  <section class="avisos" >
+    
+    <a href="assets/img/calendario.pdf" target="_blank">
+      <img src="assets/img/calendario.jpg" alt="Calendario" />
+      <p class="aviso-title">CALENDARIO ESCOLAR</p>
+    </a>
+    <a href="assets/img/aviso2.png" target="_blank">
+      <img src="assets/img/aviso2.png" alt="Aviso 2" />
+      <p class="aviso-title">POR EL MOMENTO NOS ENCONTRAMOS EN LA SECUNDARIA 828</p>
+    </a>
+    <a href="assets/img/aviso3_1.jpg" target="_blank" style="width: 1900px;">
+      <img src="assets/img/aviso3_1.jpg" alt="Aviso 3" />
+      <p class="aviso-title">CONOCE NUESTAS NUEVAS INSTALACIONES</p>
+      
+    </a>
+  </section>
+
+<!-- NUEVO CARRUSEL + LIGHTBOX -->
+<h2 style="text-align:center; color:#800020; margin-top:40px;">¡NUESTRO NUEVO PLANTEL!</h2>
+
+<div class="mini-carousel">
+  <img src="assets/img/render1.jpg" class="mini" />
+  <img src="assets/img/render2.jpg" class="mini" />
+  <img src="assets/img/render3.jpg" class="mini" />
+  <img src="assets/img/render4.jpg" class="mini" />
+</div>
+
+<div class="lightbox-bg" id="lightbox">
+  <span class="lightbox-controls" id="prev">❮</span>
+  <img id="lightbox-img" />
+  <span class="lightbox-controls" id="next">❯</span>
+</div>
+
+<p class="aviso-title">EL NUEVO PLANTEL SE ENCUENTRA EN: P.º de las Flores S/N, Unidad San Buenaventura, 56530 San Buenaventura, Méx.</p>
+<div class="lightbox-bg" id="lightbox">
+<span class="lightbox-controls" id="prev">❮</span>
+<img id="lightbox-img" />
+<span class="lightbox-controls" id="next">❯</span>
+
+</div>
+
+  <!-- SECCIONES (SIN CAMBIOS) -->
+  <section id="carrera1" style="padding:40px; background:#ffffff; margin-top:40px;">
+    <h2 style="text-align:center; color:#800020;">Técnico en Enfermería General</h2>
+    <p style="max-width:900px; margin:auto; font-size:18px; text-align:justify;">
+      La carrera de Técnico en Enfermería General proporciona las herramientas necesarias para que el
+alumno adquiera conocimientos, desarrolle habilidades, destrezas, actitudes y valores para el desarrollo de la competencias que le Permiten proporcionar cuidados de enfermería de calidad con
+sentido ético en la atención del individuo, familia y comunidad en el proceso salud- enfermedad en las diferentes etapas de vida, a través de acciones de enfermería interdependientes e independientes para
+promover la seguridad y confort del usuario en el primero y segundo nivel de atención de acuerdo a la normatividad vigente.
+
+    </p>
+  </section>
+
+  <section id="carrera2" style="padding:40px; background:#f2f2f2; margin-top:40px;">
+    <h2 style="text-align:center; color:#800020;">Técnico en Ciberseguridad</h2>
+    <p style="max-width:900px; margin:auto; font-size:18px; text-align:justify;">
+      El egresado de la carrera de Ciberseguridad será capaz de proteger activos de información en infraestructuras locales y en la nube, 
+      aplicando principios, herramientas y normas de seguridad para prevenir, detectar y responder a amenazas. Dominará fundamentos de redes, sistemas operativos, criptografía, 
+      gestión de identidades y control de accesos. Podrá realizar auditorías técnicas y de cumplimiento, monitorear eventos de seguridad, analizar vulnerabilidades, 
+      administrar firewalls, IDS/IPS y EDR, y participar en la respuesta a incidentes mediante análisis de evidencias y contención. Asimismo, comunicará hallazgos a públicos técnicos y no técnicos, 
+      promoviendo la cultura de seguridad y la mejora continua.
+    </p>
+  </section>
+
+  <section id="carrera3" style="padding:40px; background:#ffffff; margin-top:40px;">
+    <h2 style="text-align:center; color:#800020;">Técnico en Urbanismo</h2>
+    <p style="max-width:900px; margin:auto; font-size:18px; text-align:justify;">
+      La carrera de Urbanismo y Desarrollo Sostenible en la DGETI busca formar técnicos capaces de diseñar y 
+      planificar entornos urbanos que sean funcionales, inteligentes y respetuosos con el medio ambiente. 
+      Esto implica aplicar herramientas tecnológicas como la georreferenciación y el análisis demográfico, 
+      así como estrategias de desarrollo sustentable con impacto social, económico y ambiental. 
+    </p>
+  </section>
+
+  <footer>
+    <p>CBTIS 296 • Incorporado a DGETI / SEP</p>
+    <p>Tel: 55-0000-0000 • Email: contacto@cbtis296.edu.mx</p>
+<div class="social" id="social">
+  <a href="https://web.facebook.com/p/CBTis-No-296-61578365692490/?_rdc=1&_rdr#" target="_blank">Facebook</a>
+  <a href="https://www.instagram.com/cbtis_296/?g=5" target="_blank">Instagram</a>
+  <a href="https://twitter.com/TUPAGINA" target="_blank">X</a>
+</div>
+    <p>&copy; 2025 CBTIS 296. Todos los derechos reservados.</p>
+  </footer>
+
+<script>
+  const slide = document.getElementById("carouselSlide");
+  const dots = document.getElementById("carouselDots").children;
+
+  let counter = 1;
+  const size = 100;
+  const totalReal = 3;
+
+  slide.style.transform = `translateX(-${counter * size}%)`;
+
+  function updateDots() {
+    for (let d of dots) d.classList.remove("active");
+    dots[counter - 1].classList.add("active");
+  }
+
+  function moveTo(index, animate = true) {
+    slide.style.transition = animate ? "transform 0.6s ease-in-out" : "none";
+    slide.style.transform = `translateX(-${index * size}%)`;
+    if (index >= 1 && index <= 3) updateDots();
+  }
+
+  document.getElementById("btnRight").addEventListener("click", () => {
+    counter++;
+    moveTo(counter);
+
+    if (counter === totalReal + 1) {
+      setTimeout(() => {
+        counter = 1;
+        moveTo(counter, false);
+      }, 610);
+    }
+  });
+
+  document.getElementById("btnLeft").addEventListener("click", () => {
+    counter--;
+    moveTo(counter);
+
+    if (counter === 0) {
+      setTimeout(() => {
+        counter = totalReal;
+        moveTo(counter, false);
+      }, 610);
+    }
+  });
+
+  // Indicadores clic
+  [...dots].forEach(dot => {
+    dot.addEventListener("click", () => {
+      counter = parseInt(dot.dataset.index);
+      moveTo(counter);
+    });
+  });
+
+  // AUTO
+  setInterval(() => {
+    counter++;
+    moveTo(counter);
+
+    if (counter === totalReal + 1) {
+      setTimeout(() => {
+        counter = 1;
+        moveTo(counter, false);
+      }, 610);
+    }
+  }, 5000);
+
+  /* ======== SWIPE TÁCTIL ======== */
+  let startX = 0;
+  let endX = 0;
+
+  slide.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+  });
+
+  slide.addEventListener("touchend", e => {
+    endX = e.changedTouches[0].clientX;
+
+    if (startX - endX > 60) {
+      // swipe izquierda
+      document.getElementById("btnRight").click();
+    } else if (endX - startX > 60) {
+      // swipe derecha
+      document.getElementById("btnLeft").click();
+    }
+  });
+  /* ————— LIGHTBOX NUEVO CARRUSEL ————— */
+
+let images = [...document.querySelectorAll(".mini")];
+let lightbox = document.getElementById("lightbox");
+let lightboxImg = document.getElementById("lightbox-img");
+
+let index = 0;
+
+function showLightbox(i) {
+  index = i;
+  lightboxImg.src = images[index].src;
+  lightbox.style.display = "flex";
+}
+
+images.forEach((img, i) => {
+  img.addEventListener("click", () => showLightbox(i));
+});
+
+document.getElementById("prev").addEventListener("click", () => {
+  index = (index - 1 + images.length) % images.length;
+  lightboxImg.src = images[index].src;
+});
+
+document.getElementById("next").addEventListener("click", () => {
+  index = (index + 1) % images.length;
+  lightboxImg.src = images[index].src;
+});
+
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) lightbox.style.display = "none";
+});
+</script>
+
+</body>
+</html>
